@@ -92,6 +92,8 @@ test("fact tags stay on the person and are not identity filters", () => {
   assert.doesNotMatch(facts, />Federal investigation</);
   assert.match(facts, /class="keychip keymap-tag" href="\/tags\/fraud"/);
   assert.match(facts, />Fraud</);
+  assert.match(facts, /class="keychip keymap-tag" href="\/tags\/wikileaks"/);
+  assert.match(facts, />WikiLeaks</);
   // Red folder is in the Comms menu only (one Red Folder entry).
   assert.doesNotMatch(facts, /class="keychip keymap-tag" href="\/tags\/red-folder"/);
   assert.doesNotMatch(facts, /keymap-tag[^>]*data-key=/);

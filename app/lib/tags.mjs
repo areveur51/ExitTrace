@@ -167,6 +167,13 @@ export const ATTRIBUTE_TAGS = [
     path: "/tags/political-violence",
     lede: "People named on a stored graphic as having called for political violence.",
   },
+  {
+    id: "wikileaks",
+    nav: "WikiLeaks",
+    path: "/tags/wikileaks",
+    lede:
+      "People named on Q drop 1515 as reporters WikiLeaks listed as having colluded with the DNC or Hillary campaign during the 2016 election cycle.",
+  },
 ];
 
 export const ATTRIBUTE_TAG_IDS = ATTRIBUTE_TAGS.map((t) => t.id);
@@ -328,6 +335,10 @@ export const TAG_DESCRIPTIONS = Object.freeze({
   political_violence: {
     kind: "rule",
     text: "A card gets this tag when the person is named on a stored graphic as having called for political violence.",
+  },
+  wikileaks: {
+    kind: "rule",
+    text: "A card gets this tag when the person is named on Q drop 1515 as a reporter WikiLeaks listed as having colluded with the DNC or Hillary campaign during the 2016 election cycle.",
   },
 });
 

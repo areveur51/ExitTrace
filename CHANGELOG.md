@@ -31,6 +31,12 @@ The source of truth is the `version` field in `package.json`. An app tag is `v` 
 
 - Fact tag Federal investigation (`federal_investigation`). The site tracks final outcomes (arrests, deaths, resignations), not open investigations. `/tags/federal-investigation` now returns a 301 redirect to `/tags`, a new index of the remaining fact tags. Generic lab ops scripts `scripts/ops/et-retire-tag.mjs --tag <id>` (dry-run by default, lab loopback only) and `scripts/ops/et-retire-tag-undo.mjs` strip and restore a retired tag.
 
+## [1.2.50] - 2026-11-30
+
+### Added
+
+- Fact tag WikiLeaks (`/tags/wikileaks`). It records people named on Q drop 1515 as reporters WikiLeaks listed as having colluded with the DNC or Hillary campaign during the 2016 election cycle. The event does not replace the card category or date.
+
 ## [1.2.49] - 2026-11-16
 
 ### Changed
