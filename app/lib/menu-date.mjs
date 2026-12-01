@@ -131,6 +131,15 @@ export function personMenuDate(row, menu = {}) {
   if (tag === "political_violence") {
     return newest(eventsOf(row, ["political_violence"]).map((ev) => ev.event_date));
   }
+  if (tag === "wikileaks") {
+    const fromEvent = newest(eventsOf(row, ["wikileaks"]).map((ev) => ev.event_date));
+    if (fromEvent) return fromEvent;
+    const dates = [];
+    for (const ev of personEvents(row)) {
+      if (/q drop 1515/i.test(String(ev?.comments || ""))) dates.push(ev.event_date);
+    }
+    return newest(dates);
+  }
   if (VOTE_NO_KINDS.has(tag)) {
     return newest(eventsOf(row, [tag]).map((ev) => ev.event_date));
   }
