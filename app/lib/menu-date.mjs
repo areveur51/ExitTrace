@@ -143,6 +143,7 @@ export function personMenuDate(row, menu = {}) {
   if (VOTE_NO_KINDS.has(tag)) {
     return newest(eventsOf(row, [tag]).map((ev) => ev.event_date));
   }
+  if (tag === "paul_usaid_amdt") return "2025-03-14";
   if (
     tag === "masks" ||
     tag === "former_intel_agency_personnel" ||

@@ -174,6 +174,12 @@ export const ATTRIBUTE_TAGS = [
     lede:
       "People named on Q drop 1515 as reporters WikiLeaks listed as having colluded with the DNC or Hillary campaign during the 2016 election cycle.",
   },
+  {
+    id: "paul_usaid_amdt",
+    nav: "Paul USAID Amdt.",
+    path: "/tags/paul-usaid-amdt",
+    lede: "People who voted nay on Senate roll call vote 132, the Paul USAID amendment.",
+  },
 ];
 
 export const ATTRIBUTE_TAG_IDS = ATTRIBUTE_TAGS.map((t) => t.id);
@@ -339,6 +345,10 @@ export const TAG_DESCRIPTIONS = Object.freeze({
   wikileaks: {
     kind: "rule",
     text: "A card gets this tag when the person is named on Q drop 1515 as a reporter WikiLeaks listed as having colluded with the DNC or Hillary campaign during the 2016 election cycle.",
+  },
+  paul_usaid_amdt: {
+    kind: "rule",
+    text: "A card gets this tag when the person voted nay on Senate roll call vote 132, the Paul USAID amendment.",
   },
 });
 
