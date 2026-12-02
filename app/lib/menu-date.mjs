@@ -149,7 +149,8 @@ export function personMenuDate(row, menu = {}) {
     tag === "refuse_illegal_orders" ||
     tag === "fraud" ||
     tag === "felon" ||
-    tag === "red_folder"
+    tag === "red_folder" ||
+    tag === "paul_usaid_amdt"
   ) {
     return "";
   }
