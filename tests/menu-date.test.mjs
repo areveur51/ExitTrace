@@ -121,6 +121,32 @@ test("nickname, file, transparency, and flight menus ignore the other event year
   };
   assert.equal(personMenuDate(scott, { tag: "epstein_transparency_act" }), "2025-07-17");
 
+  const higgins = {
+    id: "clay-higgins",
+    name: "Clay Higgins",
+    category: "notable",
+    event_date: "2025-11-18",
+    tags: ["epstein_transparency_act", "epstein_transparency_act_ii"],
+    events: [
+      {
+        kind: "notable",
+        event_date: "2025-11-18",
+        comments:
+          "On November 18, 2025, the House passed H.R. 4405, the Epstein Files Transparency Act, 427-1.",
+        sources: [],
+      },
+      {
+        kind: "epstein_transparency_act_ii",
+        event_date: "2026-12-01",
+        comments:
+          "On December 1, 2026, voted nay on H.R. 185, the Epstein Files Transparency Act II (House Roll Call 333).",
+        sources: [],
+      },
+    ],
+  };
+  assert.equal(personMenuDate(higgins, { tag: "epstein_transparency_act" }), "2025-11-18");
+  assert.equal(personMenuDate(higgins, { tag: "epstein_transparency_act_ii" }), "2026-12-01");
+
   const adams = {
     id: "alma-adams",
     name: "Alma Adams",

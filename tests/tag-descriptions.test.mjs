@@ -10,7 +10,7 @@ import { ATTRIBUTE_TAGS, MENU_ATTRIBUTE_TAGS, TAG_DESCRIPTIONS, isTagCiteUrl, ta
 import { ROLLS, VOTE_NO_KIND_IDS, VOTE_ROLLS, houseClerkVoteUrl, houseClerkXmlUrl, officialRollPageUrl, parseRollId, rollById, senateRollCallUrl } from "../app/lib/vote-rolls.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BILL_TAGS = [...VOTE_NO_KIND_IDS, "epstein_transparency_act", "ukraine_aid_flags"];
+const BILL_TAGS = [...VOTE_NO_KIND_IDS, "epstein_transparency_act", "epstein_transparency_act_ii", "ukraine_aid_flags"];
 
 function requestPage(pathname) {
   return new Promise((resolve, reject) => {
@@ -122,13 +122,14 @@ test("ROLLS is the one roll catalog; VOTE_ROLLS is its recorded-no view", () => 
     if ("tag" in r) assert.ok(VOTE_NO_KIND_IDS.includes(r.tag), `${r.id} tag is a recorded-no kind`);
   }
   assert.deepEqual(Object.keys(VOTE_ROLLS).sort(), ROLLS.filter((r) => VOTE_NO_KIND_IDS.includes(r.tag)).map((r) => r.id).sort());
-  for (const id of ["H-119-1-289", "H-118-2-151", "H-119-2-83"]) {
+  for (const id of ["H-119-1-289", "H-118-2-151", "H-119-2-83", "H-119-2-333"]) {
     assert.ok(rollById(id), id);
     assert.equal("tag" in rollById(id), false, `${id} is untagged`);
     assert.equal(VOTE_ROLLS[id], undefined, `${id} is not a recorded-no roll`);
   }
   assert.equal(officialRollPageUrl("H-119-1-289"), "https://clerk.house.gov/Votes/2025289");
   assert.equal(officialRollPageUrl("H-118-2-151"), "https://clerk.house.gov/Votes/2024151");
+  assert.equal(officialRollPageUrl("H-119-2-333"), "https://clerk.house.gov/Votes/2026333");
   for (const id of Object.keys(TAG_DESCRIPTIONS)) {
     for (const r of TAG_DESCRIPTIONS[id].rolls || []) assert.equal(typeof r, "string", `${id} names rolls by id only`);
     for (const c of TAG_DESCRIPTIONS[id].cites || []) {
@@ -136,6 +137,7 @@ test("ROLLS is the one roll catalog; VOTE_ROLLS is its recorded-no view", () => 
     }
   }
   assert.deepEqual(tagDescription("epstein_transparency_act").rolls.map((r) => r.id), ["H-119-1-289"]);
+  assert.deepEqual(tagDescription("epstein_transparency_act_ii").rolls.map((r) => r.id), ["H-119-2-333"]);
   assert.deepEqual(tagDescription("ukraine_aid_flags").rolls.map((r) => r.id), ["H-118-2-151"]);
   const harassment = tagDescription("harassment_records").text;
   const r83 = rollById("H-119-2-83");
@@ -210,9 +212,9 @@ test("the cite host filter refuses lookalikes, foreign gov suffixes, bare gov, d
   assert.equal((html.match(/<a /g) || []).length, 1);
 });
 
-test("all 23 shipped cites pass the tightened filter and render as links", () => {
+test("all 26 shipped cites pass the tightened filter and render as links", () => {
   const all = Object.keys(TAG_DESCRIPTIONS).flatMap((id) => tagDescription(id).cites.map((c) => ({ id, ...c })));
-  assert.equal(all.length, 23);
+  assert.equal(all.length, 26);
   for (const c of all) {
     assert.equal(isTagCiteUrl(c.url), true, `${c.id} ${c.url}`);
     assert.ok(tagDescriptionBlock(c.id).includes(`href="${c.url.replace(/&/g, "&amp;")}"`), `${c.id} links ${c.url}`);

@@ -61,8 +61,22 @@ function transparencyDate(row) {
   const dates = [];
   for (const ev of personEvents(row)) {
     const comments = String(ev?.comments || "");
+    if (/transparency act ii/i.test(comments) || /h\.?\s*r\.?\s*185\b/i.test(comments)) continue;
     if (!/epstein files transparency act|h\.r\.\s*4405/i.test(comments)) continue;
     dates.push(ev.event_date);
+  }
+  return newest(dates);
+}
+
+function transparencyActIiDate(row) {
+  const fromEvent = newest(eventsOf(row, ["epstein_transparency_act_ii"]).map((ev) => ev.event_date));
+  if (fromEvent) return fromEvent;
+  const dates = [];
+  for (const ev of personEvents(row)) {
+    const comments = String(ev?.comments || "");
+    if (/transparency act ii/i.test(comments) || /h\.?\s*r\.?\s*185\b/i.test(comments)) {
+      dates.push(ev.event_date);
+    }
   }
   return newest(dates);
 }
@@ -120,6 +134,7 @@ export function personMenuDate(row, menu = {}) {
   if (tag === "trump_nickname") return trumpNicknameDate(row);
   if (tag === "epstein_files") return epsteinFileDate(row);
   if (tag === "epstein_transparency_act") return transparencyDate(row);
+  if (tag === "epstein_transparency_act_ii") return transparencyActIiDate(row);
   if (tag === "harassment_records") return harassmentRecordsDate(row);
   if (tag === "ukraine_aid_flags") return ukraineAidFlagsDate(row);
   if (tag === "black_eye") {

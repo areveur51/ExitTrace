@@ -31,6 +31,12 @@ The source of truth is the `version` field in `package.json`. An app tag is `v` 
 
 - Fact tag Federal investigation (`federal_investigation`). The site tracks final outcomes (arrests, deaths, resignations), not open investigations. `/tags/federal-investigation` now returns a 301 redirect to `/tags`, a new index of the remaining fact tags. Generic lab ops scripts `scripts/ops/et-retire-tag.mjs --tag <id>` (dry-run by default, lab loopback only) and `scripts/ops/et-retire-tag-undo.mjs` strip and restore a retired tag.
 
+## [1.2.51] - 2026-12-03
+
+### Added
+
+- Fact tag Transparency Act II (`/tags/transparency-act-ii`, stored id `epstein_transparency_act_ii`). It records a stored nay on H.R. 185, House Roll Call 333 (419-4, 10 not voting, December 1, 2026). The chip sits under Tags immediately after Transparency Act. The menu label is Transp. Act II because the full name does not fit the rail. The event does not replace the card category or date.
+
 ## [1.2.50] - 2026-11-30
 
 ### Added

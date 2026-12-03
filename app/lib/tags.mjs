@@ -89,6 +89,13 @@ export const ATTRIBUTE_TAGS = [
       "People with a stored vote against the Epstein Files Transparency Act, H.R. 4405, or against a House Rules Committee motion to consider it. The House passed the bill 427-1 on November 18, 2025.",
   },
   {
+    id: "epstein_transparency_act_ii",
+    nav: "Transparency Act II",
+    path: "/tags/transparency-act-ii",
+    lede:
+      "People who voted nay on December 1, 2026, on H.R. 185, the Epstein Files Transparency Act II. Roll Call 333 passed 419-4, with 10 not voting.",
+  },
+  {
     id: "endorsements",
     nav: "Endorsements",
     path: "/tags/endorsements",
@@ -229,6 +236,17 @@ export const TAG_DESCRIPTIONS = Object.freeze({
       { label: "congress.gov", url: "https://www.congress.gov/bill/119th-congress/house-bill/4405" },
       { label: "clerk.house.gov", roll: "H-119-1-289" },
       { label: "ABC News", url: "https://abcnews.go.com/Politics/house-vote-full-epstein-files-release-move-speaker/story?id=127593181" },
+    ],
+  },
+  epstein_transparency_act_ii: {
+    kind: "bill",
+    text:
+      "H.R. 185, the Epstein Files Transparency Act II, strengthens the 2025 Epstein Files Transparency Act: it bars the Justice Department from withholding or redacting files on common-law privilege grounds, requires a written justification for each redaction, and lets victims, state prosecutors, and Members of Congress sue the department in federal court for failing to comply.",
+    rolls: ["H-119-2-333"],
+    cites: [
+      { label: "congress.gov", url: "https://www.congress.gov/bill/119th-congress/house-bill/185" },
+      { label: "clerk.house.gov", roll: "H-119-2-333" },
+      { label: "ABC News", url: "https://abcnews.go.com/US/house-vote-2nd-epstein-files-transparency-bill-seeking/story?id=138559138" },
     ],
   },
   endorsements: {
@@ -649,6 +667,7 @@ const TAG_SHORT_LABELS = Object.freeze({
   secure_the_border_act: "Secure the Border",
   no_one_above_the_law: "Above the Law",
   political_violence: "Pol. violence",
+  epstein_transparency_act_ii: "Transp. Act II",
 });
 
 /** Short label for a fact tag (object or id): the menu label, else its `nav`. Empty for an unknown id. */
