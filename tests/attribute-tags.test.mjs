@@ -33,8 +33,8 @@ function requestPage(pathname) {
 
 test("fact tags stay on the person and are not identity filters", () => {
   assert.deepEqual(
-    normalizeTags(["official", "clearance_revoked", "trump_nickname", "epstein_clients", "epstein_files", "masks", "epstein_transparency_act", "endorsements", "harassment_records", "ukraine_aid_flags", "big_beautiful_bill_act", "save_act", "secure_the_border_act", "laken_riley_act", "save_america_act", "s_5271_photo_id", "former_intel_agency_personnel", "refuse_illegal_orders", "fraud", "red_folder", "nope"]),
-    ["official", "clearance_revoked", "trump_nickname", "epstein_clients", "epstein_files", "masks", "epstein_transparency_act", "endorsements", "harassment_records", "ukraine_aid_flags", "big_beautiful_bill_act", "save_act", "secure_the_border_act", "laken_riley_act", "save_america_act", "s_5271_photo_id", "former_intel_agency_personnel", "refuse_illegal_orders", "fraud", "red_folder"],
+    normalizeTags(["official", "clearance_revoked", "trump_nickname", "epstein_clients", "epstein_files", "masks", "epstein_transparency_act", "epstein_transparency_act_ii", "endorsements", "harassment_records", "ukraine_aid_flags", "big_beautiful_bill_act", "save_act", "secure_the_border_act", "laken_riley_act", "save_america_act", "s_5271_photo_id", "former_intel_agency_personnel", "refuse_illegal_orders", "fraud", "red_folder", "nope"]),
+    ["official", "clearance_revoked", "trump_nickname", "epstein_clients", "epstein_files", "masks", "epstein_transparency_act", "epstein_transparency_act_ii", "endorsements", "harassment_records", "ukraine_aid_flags", "big_beautiful_bill_act", "save_act", "secure_the_border_act", "laken_riley_act", "save_america_act", "s_5271_photo_id", "former_intel_agency_personnel", "refuse_illegal_orders", "fraud", "red_folder"],
   );
   assert.deepEqual(
     personTags({
@@ -69,6 +69,8 @@ test("fact tags stay on the person and are not identity filters", () => {
   assert.match(facts, />Masks</);
   assert.match(facts, /class="keychip keymap-tag" href="\/tags\/transparency-act"/);
   assert.match(facts, />Transparency Act</);
+  assert.match(facts, /class="keychip keymap-tag" href="\/tags\/transparency-act-ii" title="Transparency Act II">Transp. Act II</);
+  assert.match(facts, /href="\/tags\/transparency-act">Transparency Act<\/a><a class="keychip keymap-tag" href="\/tags\/transparency-act-ii"/);
   assert.match(facts, /class="keychip keymap-tag" href="\/tags\/endorsements"/);
   assert.match(facts, />Endorsements</);
   assert.match(facts, /class="keychip keymap-tag" href="\/tags\/harassment-records"/);
@@ -170,6 +172,18 @@ test("a stored fact tag is a chip to that list, not a kind", () => {
   assert.match(act, /href="\/tags\/transparency-act"/);
   assert.match(act, />Transparency Act</);
   assert.doesNotMatch(act, /href="\/tags\/epstein-files"/);
+
+  const actIi = personDetail({
+    id: "tom-mcclintock",
+    name: "Tom McClintock",
+    category: "notable",
+    event_date: "2024-04-20",
+    tags: ["epstein_transparency_act_ii"],
+    events: [{ kind: "notable", event_date: "2024-04-20", comments: "", sources: [] }],
+  });
+  assert.match(actIi, /href="\/tags\/transparency-act-ii"/);
+  assert.match(actIi, />Transparency Act II</);
+  assert.doesNotMatch(actIi, /href="\/tags\/epstein-files"/);
 
   const endorsed = personDetail({
     id: "mike-rogers-michigan",
@@ -352,7 +366,15 @@ test("fact-tag lists include only people who already have that tag", async () =>
         name: "Clay Higgins",
         category: "notable",
         event_date: "2025-11-18",
-        tags: ["epstein_transparency_act"],
+        tags: ["epstein_transparency_act", "epstein_transparency_act_ii"],
+        events: [],
+      },
+      {
+        id: "tom-mcclintock",
+        name: "Tom McClintock",
+        category: "notable",
+        event_date: "2024-04-20",
+        tags: ["epstein_transparency_act_ii"],
         events: [],
       },
       {
@@ -416,6 +438,7 @@ test("fact-tag lists include only people who already have that tag", async () =>
   assert.doesNotMatch(firings.body, /<option[^>]*>Epstein files<\/option>/);
   assert.doesNotMatch(firings.body, /<option[^>]*>Masks<\/option>/);
   assert.doesNotMatch(firings.body, /<option[^>]*>Transparency Act<\/option>/);
+  assert.doesNotMatch(firings.body, /<option[^>]*>Transparency Act II<\/option>/);
   assert.doesNotMatch(firings.body, /<option[^>]*>Endorsements<\/option>/);
   assert.doesNotMatch(firings.body, /<option[^>]*>Harassment records<\/option>/);
   assert.doesNotMatch(firings.body, /<option[^>]*>Ukraine aid<\/option>/);
@@ -431,6 +454,7 @@ test("fact-tag lists include only people who already have that tag", async () =>
   assert.doesNotMatch(firings.body, /<option[^>]*>Red folder<\/option>/);
   assert.match(firings.body, /href="\/tags\/masks"/);
   assert.match(firings.body, /href="\/tags\/transparency-act"/);
+  assert.match(firings.body, /href="\/tags\/transparency-act-ii"/);
   assert.match(firings.body, /href="\/tags\/endorsements"/);
   assert.match(firings.body, /href="\/tags\/harassment-records"/);
   assert.match(firings.body, /href="\/tags\/ukraine-aid"/);
@@ -473,6 +497,16 @@ test("fact-tag lists include only people who already have that tag", async () =>
   assert.match(act.body, /H\.R\. 4405/);
   assert.doesNotMatch(act.body, /href="\/people\/marco-rubio"/);
   assert.match(act.body, /href="\/tags\/transparency-act" aria-current="page"/);
+
+  const actIi = await requestPage("/tags/transparency-act-ii");
+  assert.equal(actIi.status, 200);
+  assert.match(actIi.body, /href="\/people\/clay-higgins"/);
+  assert.match(actIi.body, /href="\/people\/tom-mcclintock"/);
+  assert.match(actIi.body, /419-4/);
+  assert.match(actIi.body, /H\.R\. 185/);
+  assert.doesNotMatch(actIi.body, /href="\/people\/marco-rubio"/);
+  assert.match(actIi.body, /href="\/tags\/transparency-act-ii" aria-current="page"/);
+  assert.match(actIi.body, /href="\/tags\/transparency-act">Transparency Act<\/a><a class="keychip keymap-tag" href="\/tags\/transparency-act-ii" aria-current="page" title="Transparency Act II">Transp. Act II</);
 
   const endorsements = await requestPage("/tags/endorsements");
   assert.equal(endorsements.status, 200);

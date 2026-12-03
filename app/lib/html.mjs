@@ -2910,6 +2910,7 @@ function notableSectionTitle(ev) {
   const comments = String(ev?.comments || "");
   if (/h\.?\s*res\.?\s*1100/i.test(comments)) return "H. Res. 1100";
   if (/h\.?\s*r\.?\s*8035/i.test(comments)) return "H.R. 8035";
+  if (/h\.?\s*r\.?\s*185\b/i.test(comments) && /transparency act ii/i.test(comments)) return "H.R. 185";
   return "Notable event";
 }
 
@@ -3020,6 +3021,28 @@ export function harassmentRecordsEventHtml(row, sourceNumbers) {
   return personEvents(row)
     .filter((ev) => String(ev?.kind || "").trim() === "harassment_records")
     .map((ev) => harassmentEventSection(ev, sourceNumbers))
+    .filter(Boolean)
+    .join("");
+}
+
+/** Recorded nay on H.R. 185. It does not replace the card category or date. */
+function transparencyActIiEventSection(ev, sourceNumbers) {
+  const cites = eventCiteParts(ev, sourceNumbers);
+  return personEventSection({
+    headHtml: eventHeadHtml("H.R. 185", ev?.event_date),
+    kind: "epstein_transparency_act_ii",
+    cites: cites.cites,
+    footHtml: cites.footHtml,
+    bodyHtml: `${commitProseHtml(ev?.comments)}${eventOfficeHtml(ev)}`,
+    className: "detail-house-vote detail-supporting",
+    tag: "section",
+  });
+}
+
+export function transparencyActIiEventHtml(row, sourceNumbers) {
+  return personEvents(row)
+    .filter((ev) => String(ev?.kind || "").trim() === "epstein_transparency_act_ii")
+    .map((ev) => transparencyActIiEventSection(ev, sourceNumbers))
     .filter(Boolean)
     .join("");
 }
@@ -3193,6 +3216,7 @@ function specialEventNodes(row, sourceNumbers) {
     endorsement: endorsementEventSection,
     harassment_records: harassmentEventSection,
     ukraine_aid_flags: ukraineEventSection,
+    epstein_transparency_act_ii: transparencyActIiEventSection,
     black_eye: blackEyeEventSection,
     no_one_above_the_law: noOneAboveTheLawEventSection,
     political_violence: politicalViolenceEventSection,
@@ -3477,6 +3501,7 @@ function eventSourceLabel(ev) {
   if (kind === "notable") title = notableSectionTitle(ev);
   else if (kind === "harassment_records") title = "H. Res. 1100";
   else if (kind === "ukraine_aid_flags") title = "H.R. 8035";
+  else if (kind === "epstein_transparency_act_ii") title = "H.R. 185";
   else if (VOTE_NO_KINDS.has(kind)) title = recordedVoteTitle(ev);
   else if (kind === "endorsement") title = "Endorsement";
   else if (kind === "red_folder") title = RED_FOLDER_EVENT_LABEL;

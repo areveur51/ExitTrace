@@ -47,6 +47,7 @@ test("the long tag names get short display labels; tag data and page titles keep
     ["harassment_records", "Harassment records", "Harassment records", "/tags/harassment-records"],
     ["clearance_revoked", "Revoked clearances", "Revoked clearances", "/tags/clearance-revoked"],
     ["political_violence", "Political violence", "Pol. violence", "/tags/political-violence"],
+    ["epstein_transparency_act_ii", "Transparency Act II", "Transp. Act II", "/tags/transparency-act-ii"],
   ];
   for (const [id, nav, label, href] of table) {
     const tag = byId[id];

@@ -13,7 +13,7 @@
  * [yea, nay, present, not voting], copied from the House Clerk roll XML
  * (<totals-by-party>) or counted from the senate.gov roll-call page. It is
  * never derived from ExitTrace cards. `source` is the page the numbers came
- * from. The three untagged rolls (Transparency Act, Ukraine aid, the
+ * from. The four untagged rolls (Transparency Act, Transparency Act II, Ukraine aid, the
  * H. Res. 1100 referral) back vote-fact tags that never store roll_call; the
  * dashboard groups them under the tag that cites them (tagRollIds in tags.mjs).
  */
@@ -155,7 +155,7 @@ function rollRecord(entry) {
 /**
  * One roll catalog. Recorded-no rows carry the `tag` of their VOTE_NO_TAGS kind;
  * untagged rows are rolls that tag descriptions cite by id (Transparency Act,
- * Ukraine aid, the H. Res. 1100 referral).
+ * Transparency Act II, Ukraine aid, the H. Res. 1100 referral).
  */
 export const ROLLS = Object.freeze([
   {
@@ -300,6 +300,16 @@ export const ROLLS = Object.freeze([
     tally: "357-65, 1 present, 9 not voting",
     party: { D: [182, 27, 0, 5], R: [175, 38, 1, 4], I: [0, 0, 0, 0] },
   },
+  {
+    id: "H-119-2-333",
+    date: "2026-12-01",
+    measure: "H.R. 185",
+    question: "On Motion to Suspend the Rules and Pass, as Amended",
+    stage: "passage",
+    result: "Passed",
+    tally: "419-4, 10 not voting",
+    party: { D: [210, 0, 0, 4], R: [208, 4, 0, 6], I: [1, 0, 0, 0] },
+  },
 ]
   .map(rollRecord));
 
@@ -395,4 +405,5 @@ export const VOTE_FACT_KINDS = new Set([
   ...VOTE_NO_KIND_IDS,
   "harassment_records",
   "ukraine_aid_flags",
+  "epstein_transparency_act_ii",
 ]);

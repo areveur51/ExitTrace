@@ -38,6 +38,7 @@ const TALLIES_MD = [
   ["H-118-2-151", "210/0/0/3", "101/112/1/4", "0/0/0/0", "311/112/1/7", "https://clerk.house.gov/evs/2024/roll151.xml", "Final passage", "On Passage; Passed"],
   ["H-119-1-289", "211/0/0/3", "216/1/0/2", "0/0/0/0", "427/1/0/5", "https://clerk.house.gov/evs/2025/roll289.xml", "Final passage", "On Motion to Suspend the Rules and Pass; Passed"],
   ["H-119-2-83", "182/27/0/5", "175/38/1/4", "0/0/0/0", "357/65/1/9", "https://clerk.house.gov/evs/2026/roll083.xml", "Procedural (motion to refer)", "On Motion to Refer; Passed"],
+  ["H-119-2-333", "210/0/0/4", "208/4/0/6", "1/0/0/0", "419/4/0/10", "https://clerk.house.gov/evs/2026/roll333.xml", "Final passage", "On Motion to Suspend the Rules and Pass, as Amended; Passed"],
 ];
 
 const ynpn = (c) => VOTE_POSITIONS.map((pos) => c[pos]).join("/");
@@ -95,11 +96,11 @@ test("every ROLLS tally value is identical to TALLIES.md", () => {
 });
 
 test("party counts live on the one ROLLS catalog; VOTE_ROLLS is its recorded-no view", () => {
-  assert.equal(ROLLS.length, 13);
+  assert.equal(ROLLS.length, 14);
   assert.equal(new Set(ROLLS.map((r) => r.id)).size, ROLLS.length);
   assert.equal(Object.keys(VOTE_ROLLS).length, 10);
   for (const roll of Object.values(VOTE_ROLLS)) assert.equal(roll, rollById(roll.id), roll.id);
-  for (const id of ["H-119-1-289", "H-118-2-151", "H-119-2-83"]) {
+  for (const id of ["H-119-1-289", "H-118-2-151", "H-119-2-83", "H-119-2-333"]) {
     assert.equal(rollById(id).tag, undefined, `${id} stays untagged`);
     assert.equal(VOTE_ROLLS[id], undefined, id);
     assert.ok(rollById(id).party && rollById(id).totals, id);
@@ -172,7 +173,7 @@ test("card counts are separate from tallies and count per roll for recorded-no t
   const groups = voteTallyStanding(people);
   const tags = groups.map((g) => g.tag);
   for (const id of VOTE_NO_KIND_IDS) assert.ok(tags.includes(id), id);
-  for (const id of ["ukraine_aid_flags", "epstein_transparency_act", "harassment_records"]) assert.ok(tags.includes(id), id);
+  for (const id of ["ukraine_aid_flags", "epstein_transparency_act", "epstein_transparency_act_ii", "harassment_records"]) assert.ok(tags.includes(id), id);
   const save = groups.find((g) => g.tag === "save_america_act");
   assert.deepEqual(save.rolls.map((r) => [r.roll.id, r.cards]), [["H-119-2-69", 1], ["S-119-2-73", 1]]);
   // Vote-fact tags store no roll id: a card counts by tag membership or an event of that kind.
